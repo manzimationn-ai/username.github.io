@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Baba Jamal Tikka</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Added Google Fonts for a more elegant feel -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600;700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      /* Warm restaurant-friendly color palette */
+      --bg: #1a1a1a; /* Dark charcoal */
+      --card: #2c2c2c; /* Slightly lighter charcoal */
+      --accent: #d4af37; /* Rich Gold */
+      --accent-dark: #b89a30; /* Darker Gold */
+      --accent-red: #c0392b; /* Deep Red */
+      --muted: #a0a0a0; /* Lighter gray for muted text */
+      --text-light: #f8fafc;
+      --gradient: linear-gradient(135deg, var(--accent-red), var(--accent));
+      --accent-orange: #FFA500; /* Added attractive orange */
+    }
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      /* Using Lora for headings and Inter for UI elements */
+      font-family: 'Inter', system-ui, 'Segoe UI', Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--muted);
+      min-height: 100vh;
+      padding: 24px;
+      line-height: 1.6;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+    
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    
+    /* Main Interface Styles */
+    .main-interface {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 80vh;
+      text-align: center;
+      padding: 40px 20px;
+    }
+    
+    .logo {
+      width: 120px;
+      height: 120px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--gradient);
+      font-weight: 800;
+      color: var(--text-light);
+      font-size: 32px;
+      box-shadow: 0 12px 25px rgba(212, 175, 55, 0.2);
+      margin-bottom: 30px;
+      transition: transform 0.3s ease;
+      font-family: 'Lora', serif;
+    }
+    
+    .logo:hover {
+      transform: scale(1.05) rotate(5deg);
+    }
+    
+    .main-title {
+      font-size: 48px;
+      color: var(--text-light);
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-weight: 800;
+      margin-bottom: 15px;
+      font-family: 'Lora', serif;
+    }
+    
+    .tagline {
+      font-size: 20px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    
+    .contact-info {
+      font-size: 18px;
+      color: var(--accent);
+      margin-bottom: 30px;
+      font-weight: 600;
+    }
+    
+    .visit-btn {
+      background: var(--accent);
+      color: #1a1a1a;
+      padding: 18px 35px;
+      border-radius: 15px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 18px;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      border: 0;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 20px rgba(212, 175, 55, 0.3);
+      margin-bottom: 20px; /* Added margin for creator info */
+    }
+    
+    .visit-btn:hover {
+      background: var(--accent-dark);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 25px rgba(212, 175, 55, 0.4);
+    }
+    
+    /* Button click animation */
+    .visit-btn.glowing {
+      animation: glow 0.8s ease-out;
+    }
+    
+    @keyframes glow {
+      0% {
+        box-shadow: 0 8px 20px rgba(212, 175, 55, 0.3);
+      }
+      50% {
+        box-shadow: 0 10px 35px rgba(212, 175, 55, 0.7), 0 0 20px rgba(212, 175, 55, 0.5);
+        transform: translateY(-2px);
+      }
+      100% {
+        box-shadow: 0 8px 20px rgba(212, 175, 55, 0.3);
+      }
+    }
+    
+    /* New animation for creator text */
+    @keyframes text-glow-orange {
+      0% {
+        text-shadow: 0 0 4px rgba(255, 165, 0, 0.4), 0 0 8px rgba(255, 165, 0, 0.2);
+      }
+      50% {
+        text-shadow: 0 0 8px rgba(255, 165, 0, 0.8), 0 0 16px rgba(255, 165, 0, 0.6);
+      }
+      100% {
+        text-shadow: 0 0 4px rgba(255, 165, 0, 0.4), 0 0 8px rgba(255, 165, 0, 0.2);
+      }
+    }
+    
+    /* Creator Info Styles */
+    .creator-info {
+      font-size: 16px; /* Made it slightly larger to be more visible */
+      color: var(--accent-orange); /* Changed to orange */
+      margin-bottom: 5px;
+      font-weight: 600;
+      /* Add animation */
+      animation: text-glow-orange 2.5s ease-in-out infinite;
+    }
+    
+    .creator-phone {
+      font-size: 16px; /* Made it slightly larger */
+      color: var(--accent-orange); /* Changed to orange */
+      margin-bottom: 40px;
+      font-weight: 600;
+      /* Add animation */
+      animation: text-glow-orange 2.5s ease-in-out infinite;
+    }
+
+    /* Animation Screen Styles (No change) */
+    .animation-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.5s ease;
+    }
+    
+    .animation-container.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+    
+    .spinner {
+      width: 80px;
+      height: 80px;
+      border: 8px solid rgba(212, 175, 55, 0.2);
+      border-top: 8px solid var(--accent);
+      border-radius: 50%;
+      animation: spin 1.5s linear infinite;
+      margin-bottom: 30px;
+    }
+    
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    
+    .welcome-text {
+      font-size: 32px;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 20px;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-family: 'Lora', serif;
+    }
+    
+    /* Interactive Menu Styles */
+    .interactive-menu {
+      padding: 30px;
+      background: var(--card);
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.05);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+      position: relative;
+      overflow: hidden;
+      display: none;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s ease;
+      margin-top: 40px; /* Added margin */
+    }
+    
+    .interactive-menu.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    .interactive-menu::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--gradient);
+    }
+    
+    .menu-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    
+    .restaurant-name {
+      font-size: 42px;
+      color: var(--accent);
+      margin-bottom: 10px;
+      font-weight: 800;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-family: 'Lora', serif;
+    }
+    
+    .restaurant-tagline {
+      font-size: 18px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    
+    .restaurant-contact {
+      font-size: 16px;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    
+    .categories-nav {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      padding: 15px 0;
+      margin-bottom: 30px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--accent) transparent;
+    }
+    
+    .categories-nav::-webkit-scrollbar {
+      height: 6px;
+    }
+    
+    .categories-nav::-webkit-scrollbar-thumb {
+      background: var(--accent);
+      border-radius: 3px;
+    }
+    
+    .category-btn {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: var(--muted);
+      padding: 14px 24px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      white-space: nowrap;
+      font-weight: 600;
+      font-size: 15px;
+    }
+    
+    .category-btn.active {
+      background: var(--accent);
+      color: #1a1a1a;
+      box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3);
+    }
+    
+    .category-btn:hover:not(.active) {
+      background: rgba(255,255,255,0.08);
+      border-color: rgba(255,255,255,0.15);
+    }
+    
+    .menu-category {
+      display: none;
+      animation: fadeIn 0.5s ease;
+    }
+    
+    .menu-category.active {
+      display: block;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .category-title {
+      font-size: 28px;
+      color: var(--accent);
+      margin-bottom: 25px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid rgba(255,255,255,0.1);
+      text-align: center;
+      font-family: 'Lora', serif;
+    }
+    
+    .menu-items {
+      display: grid;
+      gap: 18px;
+    }
+    
+    .menu-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px;
+      background: rgba(0,0,0,0.2);
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.05);
+      transition: all 0.3s ease;
+    }
+    
+    .menu-item:hover {
+      background: rgba(0,0,0,0.3);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+    
+    .item-name {
+      font-weight: 600;
+      color: var(--text-light);
+      font-size: 17px;
+    }
+    
+    .item-description {
+      font-size: 14px;
+      color: var(--muted);
+      margin-top: 5px;
+      font-style: italic;
+    }
+    
+    .item-price {
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 18px;
+      white-space: nowrap; /* Prevent price from wrapping */
+      padding-left: 15px; /* Add space between name and price */
+    }
+    
+    .menu-footer {
+      text-align: center;
+      margin-top: 50px;
+      padding-top: 25px;
+      border-top: 2px solid rgba(255,255,255,0.1);
+      color: var(--muted);
+    }
+    
+    .credits {
+      font-size: 14px;
+      margin-top: 10px;
+      /* Apply animation and color here too */
+      color: var(--accent-orange);
+      animation: text-glow-orange 2.5s ease-in-out infinite;
+      font-weight: 600; /* Added font weight */
+    }
+    
+    .back-btn {
+      margin-top: 20px;
+    }
+    
+    @media (max-width: 768px) {
+      .main-title {
+        font-size: 36px;
+      }
+      
+      .tagline {
+        font-size: 18px;
+      }
+      
+      .contact-info {
+        font-size: 16px;
+      }
+      
+      .logo {
+        width: 100px;
+        height: 100px;
+        font-size: 28px;
+      }
+      
+      .interactive-menu {
+        padding: 20px;
+      }
+      
+      .categories-nav {
+        gap: 8px;
+      }
+      
+      .category-btn {
+        padding: 12px 18px;
+        font-size: 14px;
+      }
+      
+      .restaurant-name {
+        font-size: 32px;
+      }
+      
+      .restaurant-tagline {
+        font-size: 16px;
+      }
+      
+      .category-title {
+        font-size: 24px;
+      }
+      
+      .menu-item {
+        padding: 15px;
+        /* Keep flex-row but allow wrap for very long names */
+        flex-wrap: wrap; 
+        gap: 8px;
+      }
+      
+      .item-name {
+        flex-basis: 70%; /* Allow name to take more space */
+      }
+      
+      .item-price {
+        flex-basis: 25%; /* Allow price to take space */
+        text-align: right;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      body {
+        padding: 15px;
+      }
+      
+      .main-title {
+        font-size: 28px;
+      }
+      
+      .tagline {
+        font-size: 16px;
+      }
+      
+      .visit-btn {
+        padding: 15px 25px;
+        font-size: 16px;
+      }
+      
+      .interactive-menu {
+        padding: 15px;
+      }
+      
+      .categories-nav {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+      }
+      
+      .restaurant-name {
+        font-size: 28px;
+      }
+      
+      .category-title {
+        font-size: 22px;
+      }
+      
+      .menu-item {
+        /* Stack on mobile for clarity */
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+
+      .item-name {
+        flex-basis: 100%;
+      }
+      
+      .item-price {
+        flex-basis: 100%;
+        align-self: flex-end; /* Price aligns to the right */
+        font-size: 16px;
+        padding-left: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Animation Screen -->
+  <div class="animation-container" id="animationContainer">
+    <div class="spinner"></div>
+    <div class="welcome-text">Welcome to Baba Jamal Tikka</div>
+    <p>Loading your delicious experience...</p>
+  </div>
+
+  <!-- Main Interface -->
+  <div class="container">
+    <div class="main-interface" id="mainInterface">
+      <div class="logo">BJT</div>
+      <h1 class="main-title">BABA JAMAL TIKKA</h1>
+      <p class="tagline">(Rahat Bakery waly)</p>
+      <p class="tagline">Gate No.1, Askari-11, Service Lane, Ring Road, Lahore Cantt.</p>
+      <p class="contact-info">📞 0312-7777 467</p>
+      <button class="visit-btn" id="visitMenuBtn">
+        <i class="fas fa-utensils"></i> Visit Menu
+      </button>
+      <!-- Updated Creator Info -->
+      <p class="creator-info">Created by Amanullah</p>
+      <p class="creator-phone">Contact: 03015956684</p>
+    </div>
+
+    <!-- Interactive Menu with Categories -->
+    <div class="interactive-menu" id="interactiveMenu">
+      <div class="menu-header">
+        <h1 class="restaurant-name">BABA JAMAL TIKKA</h1>
+        <p class="restaurant-tagline">Gate No.1, Askari-11, Service Lane, Ring Road, Lahore Cantt.</p>
+        <p class="restaurant-contact">📞 0312-7777 467</p>
+      </div>
+      
+      <!-- Updated Categories Nav -->
+      <div class="categories-nav">
+        <button class="category-btn active" data-category="bbq">🍢 BBQ</button>
+        <button class="category-btn" data-category="rolls">🌯 Paratha Roll</button>
+        <button class="category-btn" data-category="mutton-karahi">🍛 Mutton Karahi</button>
+        <button class="category-btn" data-category="chicken-karahi">🍗 Chicken Karahi</button>
+        <button class="category-btn" data-category="beef-karahi">🥩 Beef Karahi</button>
+        <button class="category-btn" data-category="tandoor">🫓 Tandoor</button>
+        <button class="category-btn" data-category="sweets">🍮 Sweet</button>
+        <button class="category-btn" data-category="beverages">🥤 Hot & Cold</button>
+        <button class="category-btn" data-category="extras">🥣 Extras</button>
+      </div>
+      
+      <!-- BBQ Category - Updated -->
+      <div class="menu-category active" id="bbq-category">
+        <h3 class="category-title">🍢 Bar B. Q.</h3>
+        <div class="menu-items">
+          <div class="menu-item">
+            <div><div class="item-name">Malai Boti - Full Plate</div></div>
+            <div class="item-price">1980</div>
+          </div>
+          <div class="menu-item">
+            <div><div class="item-name">Malai Boti - Half Plate</div></div>
+            <div class="item-price">990</div>
+          </div>
+          <div class="menu-item">
+            <div><div class="item-name">Chicken Boti - Full Plate</div></div>
+            <div class="item-price">1800</div>
+          </div>
+          <div class="menu-item">
+            <div><div class="item-name">Chicken Boti - Half Plate</div></div>
+            <div class="item-price">900</div>
+          </div>
+          <div class="menu-item">
+            <div><div class="item-name">Chicken Kabab - Full Plate</div></div>
+            <div class="item-price">1800</div>
+          </div>
+          <div class="menu-item">
+            <div><div class="item-name">Chicken Kabab - Half Plate</div></div>
+            <div class="item-price">900</div>
+          </div>
+          <div class="menu-item">
+            <div><div class="item-name">Beef Kabab - Full Plate</div></div>
+            <div class="item-price">1800</div>
+          </div>
+          <div class="menu-item">
+            <div><div class="item-name">Beef Kabab - Half Plate</div></div>
+            <div class="item-price">900</div>
+          </div>
+          <div class="menu-item">
+            <div><div class="item-name">Beef Tikka - Full Plate</div></div>
+            <div class="item-price">2400</div>
+          </div>
+          <div class="menu-item">
+            <div><div class="item-name">Beef Tikka - Half Plate</div></div>
+            <div class="item-price">1200</div>
+          </div>
+          <div class="menu-item">
+            <div><div class="item-name">Nabblet - Full Plate</div></div>
+            <div class="item-price">1620</div>
+          </div>
+          <div class="menu-item">
+            <div><div class="item-name">Nabblet - Half Plate</div></div>
+            <div class="item-price">800</div>
+          </div>
+          <div class="menu-item">
+            <div><div class="item-name">Mutton Chaanp</div></div>
+            <div class="item-price">550</div>
+          </div>
+          <div class="menu-item">
+            <div><div class="item-name">Chicken Leg Piece</div></div>
+            <div class="item-price">400</div>
+          </div>
+          <div class="menu-item">
+            <div><div class="item-name">Chicken Thigh piece</div></div>
+            <div class="item-price">400</div>
+          </div>
+          <div class="menu-item">
+            <div><div class="item-name">Chicken Malai Piece</div></div>
+            <div class="item-price">450</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rolls Category - Updated -->
+      <div class="menu-category" id="rolls-category">
+        <h3 class="category-title">🌯 Paratha Roll</h3>
+        <div class="menu-items">
+          <div class="menu-item">
+            <div><div class="item-name">Malai Paratha Boti Roll</div></div>
+            <div class="item-price">700</div>
+          </div>
+          <div class="menu-item">
+            <div><div class="item-name">Chicken Tikka Boti Roll</div></div>
+            <div class="item-price">600</div>
+          </div>
+          <div class="menu-item">
+            <div><div class="item-name">Ch+Beef Kabab Roll</div></div>
+            <div class="item-price">550</div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Mutton Karahi Category - Updated -->
+      <div class="menu-category" id="mutton-karahi-category">
+        <h3 class="category-title">🍛 Mutton Karahi</h3>
+        <div class="menu-items">
+          <div class="menu-item">
+            <div><div class="item-name">Mutton Karahi - 1 Kg</div></div>
+            <div class="item-price">4000</div>
+          </div>
+          <div class="menu-item">
+            <div><div class="item-name">Mutton Karahi - 1/2 Kg</div></div>
+            <div class="item-price">2200</div>
+          </div>
+          <div class="menu-item">
+            <div><div class="item-name">Mutton Makhani Karahi - 1 Kg</div></div>
+            <div class="item-price">4400</div>
+          </div>
+          <div class="menu-item">
+            <div><div class="item-name">Mutton Makhani Karahi - 1/2 Kg</div></div>
+            <div class="item-price">2300</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chicken Karahi Category - Updated -->
+      <div class="menu-category" id="chicken-karahi-category">
+        <h3 class="category-title">🍗 Chicken Karahi</h3>
+        <div class="menu-items">
+          <div class="menu-item">
+            <div><div class="item-name">Chicken Karahi - 1 Kg</div></div>
+            <div class="item-price">1800</div>
+          </div>
+          <div class="menu-item">
+            <div><div class="item-name">Chicken Karahi - 1/2 Kg</div></div>
+            <div class="item-price">1000</div>
+          </div>
+          <div class="menu-item">
+            <div><div class="item-name">Chicken Makhani Karahi - 1 Kg</div></div>
+            <div class="item-price">1900</div>
+          </div>
+          <div class="menu-item">
+            <div><div class="item-name">Chicken Makhani Karahi - 1/2 Kg</div></div>
+            <div class="item-price">1050</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Beef Karahi Category - Updated -->
+      <div class="menu-category" id="beef-karahi-category">
+        <h3 class="category-title">🥩 Beef Karahi</h3>
+        <div class="menu-items">
+          <div class="menu-item">
+            <div><div class="item-name">Beef Karahi - 1 Kg</div></div>
+            <div class="item-price">2400</div>
+          </div>
+          <div class="menu-item">
+            <div><div class="item-name">Beef Karahi - 1/2 Kg</div></div>
+            <div class="item-price">1300</div>
+          </div>
+          <div class="menu-item">
+            <div><div class="item-name">Beef Makhani Karahi - 1 Kg</div></div>
+            <div class="item-price">2500</div>
+          </div>
+          <div class="menu-item">
+            <div><div class="item-name">Beef Makhani Karahi - 1/2 Kg</div></div>
+            <div class="item-price">1400</div>
+          </div>
+          <div class="menu-item">
+            <div><div class="item-name">Beef Tikka Karahi - 1 Kg</div></div>
+            <div class="item-price">3500</div>
+          </div>
+          <div class="menu-item">
+            <div><div class="item-name">Beef Tikka Karahi - 1/2 Kg</div></div>
+            <div class="item-price">1800</div>
+          </div>
+          <div class="menu-item">
+            <div><div class="item-name">Beef Tikka Makhani Karahi - 1 Kg</div></div>
+            <div class="item-price">3600</div>
+          </div>
+          <div class="menu-item">
+            <div><div class="item-name">Beef Tikka Makhani Karahi - 1/2 Kg</div></div>
+            <div class="item-price">1850</div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Tandoor Category - Updated -->
+      <div class="menu-category" id="tandoor-category">
+        <h3 class="category-title">🫓 Tandoor</h3>
+        <div class="menu-items">
+          <div class="menu-item">
+            <div><div class="item-name">Kalwanji Naan</div></div>
+            <div class="item-price">120</div>
+          </div>
+          <div class="menu-item">
+            <div><div class="item-name">Roghni Naan</div></div>
+            <div class="item-price">120</div>
+          </div>
+          <div class="menu-item">
+            <div><div class="item-name">Milki Naan</div></div>
+            <div class="item-price">120</div>
+          </div>
+          <div class="menu-item">
+            <div><div class="item-name">Garlic Naan</div></div>
+            <div class="item-price">120</div>
+          </div>
+          <div class="menu-item">
+            <div><div class="item-name">Special Puri Paratha</div></div>
+            <div class="item-price">80</div>
+          </div>
+          <div class="menu-item">
+            <div><div class="item-name">Kulcha</div></div>
+            <div class="item-price">50</div>
+          </div>
+          <div class="menu-item">
+            <div><div class="item-name">Sada Naan</div></div>
+            <div class="item-price">40</div>
+          </div>
+          <div class="menu-item">
+            <div><div class="item-name">Khameeri Roti</div></div>
+            <div class="item-price">40</div>
+          </div>
+          <div class="menu-item">
+            <div><div class="item-name">Sada Roti</div></div>
+            <div class="item-price">20</div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Sweets Category - Updated -->
+      <div class="menu-category" id="sweets-category">
+        <h3 class="category-title">🍮 Sweet</h3>
+        <div class="menu-items">
+          <div class="menu-item">
+            <div><div class="item-name">Qulfi Falooda</div></div>
+            <div class="item-price">400</div>
+          </div>
+          <div class="menu-item">
+            <div><div class="item-name">Fijri Joota</div></div>
+            <div class="item-price">200</div>
+          </div>
+          <div class="menu-item">
+            <div><div class="item-name">Gulab Jamun</div></div>
+            <div class="item-price">200</div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Beverages Category - Updated -->
+      <div class="menu-category" id="beverages-category">
+        <h3 class="category-title">🥤 Hot & Cold</h3>
+        <div class="menu-items">
+          <div class="menu-item">
+            <div><div class="item-name">Fresh Lime</div></div>
+            <div class="item-price">250</div>
+          </div>
+          <div class="menu-item">
+            <div><div class="item-name">Mint Margarita</div></div>
+            <div class="item-price">250</div>
+          </div>
+          <div class="menu-item">
+            <div><div class="item-name">Lemon Soda</div></div>
+            <div class="item-price">200</div>
+          </div>
+          <div class="menu-item">
+            <div><div class="item-name">Karak Chai</div></div>
+            <div class="item-price">200</div>
+          </div>
+          <div class="menu-item">
+            <div><div class="item-name">Kashmiri Chai</div></div>
+            <div class="item-price">250</div>
+          </div>
+          <div class="menu-item">
+            <div><div class="item-name">Peshawari Qehwa</div></div>
+            <div class="item-price">150</div>
+          </div>
+          <div class="menu-item">
+            <div><div class="item-name">Chicken Hot & Sour Soup</div></div>
+            <div class="item-price">350</div>
+          </div>
+          <div class="menu-item">
+            <div><div class="item-name">Cold Drink</div></div>
+            <div class="item-price">60</div>
+          </div>
+          <div class="menu-item">
+            <div><div class="item-name">Cold Drink Disposable</div></div>
+            <div class="item-price">70</div>
+          </div>
+          <div class->
+            <div><div class="item-name">Mineral Water - Small</div></div>
+            <div class="item-price">60</div>
+          </div>
+          <div class="menu-item">
+            <div><div class="item-name">Mineral Water - Large</div></div>
+            <div class="item-price">120</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Extras Category (Soup & Salad) - Updated -->
+      <div class="menu-category" id="extras-category">
+        <h3 class="category-title">🥣 Extras</h3>
+        <div class="menu-items">
+          <div class="menu-item">
+            <div><div class="item-name">Fresh Salad</div></div>
+            <div class="item-price">100</div>
+          </div>
+          <div class="menu-item">
+            <div><div class="item-name">Raita / Chatni</div></div>
+            <div class="item-price">60</div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="menu-footer">
+        <p>— Thank you for visiting Baba Jamal Tikka —</p>
+        <!-- Updated Credits in Footer -->
+      <p class="credits">Created by Amanullah | Contact: 03015956684</p>
+      <div class="back-btn">
+        <button class="visit-btn" id="backToMainBtn">
+            <i class="fas fa-arrow-left"></i> Back to Main
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // DOM Elements
+    const mainInterface = document.getElementById('mainInterface');
+    const interactiveMenu = document.getElementById('interactiveMenu');
+    const visitMenuBtn = document.getElementById('visitMenuBtn');
+    const backToMainBtn = document.getElementById('backToMainBtn');
+    const animationContainer = document.getElementById('animationContainer');
+    const categoryBtns = document.querySelectorAll('.category-btn');
+    const menuCategories = document.querySelectorAll('.menu-category');
+    
+    // Visit Menu Button with Animation
+    visitMenuBtn.addEventListener('click', () => {
+      // Add glow animation to button
+      visitMenuBtn.classList.add('glowing');
+      
+      // Show loading animation
+      animationContainer.classList.add('active');
+      
+      // After 1.5 seconds, hide animation and show menu
+      setTimeout(() => {
+        animationContainer.classList.remove('active');
+        mainInterface.style.display = 'none';
+        interactiveMenu.style.display = 'block';
+        
+        // Trigger menu fade-in animation
+        setTimeout(() => {
+          interactiveMenu.classList.add('active');
+          // Smooth scroll to the menu section
+          interactiveMenu.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 100);
+      }, 1500); // Reduced time to 1.5s
+      
+      // Remove glow animation after it finishes
+      setTimeout(() => {
+        visitMenuBtn.classList.remove('glowing');
+      }, 800);
+    });
+    
+    // Back to Main Button
+    backToMainBtn.addEventListener('click', () => {
+      interactiveMenu.classList.remove('active');
+      
+      // Scroll to top
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      
+      setTimeout(() => {
+        interactiveMenu.style.display = 'none';
+        mainInterface.style.display = 'flex';
+      }, 500);
+    });
+    
+    // Category navigation
+    categoryBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const category = btn.getAttribute('data-category');
+        
+        // Update active button
+        categoryBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        
+        // Show selected category
+        menuCategories.forEach(cat => cat.classList.remove('active'));
+        document.getElementById(`${category}-category`).classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>
+
